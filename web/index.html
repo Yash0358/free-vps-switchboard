@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Private free compute comparison and fallback planner">
+<title>Free VPS Switchboard</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="driver.css">
+<script src="providers.js" defer></script>
+<script src="driver.js.iife.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M9 10h22v7H9zM9 23h22v7H9zM25 13.5h2M25 26.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 17v6" stroke="currentColor" stroke-width="2"/></svg></div><div><strong>SWITCHBOARD</strong><small>FREE COMPUTE LAB</small></div></div>
+    <nav aria-label="Sections">
+      <a class="nav active" href="#overview"><span class="nav-icon">◉</span> Overview</a>
+      <a class="nav" href="#catalog"><span class="nav-icon">▤</span> Compare providers <span class="nav-count">14</span></a>
+      <a class="nav" href="#workload"><span class="nav-icon">◎</span> What are you running?</a>
+      <a class="nav" href="#planner"><span class="nav-icon">⇄</span> Backup plan <span id="navSelected" class="nav-count">0</span></a>
+      <a class="nav" href="#switch-demo"><span class="nav-icon">↔</span> Switch demo</a>
+      <a class="nav" href="#rules"><span class="nav-icon">◇</span> Good to know</a>
+    </nav>
+    <div class="rail-bottom"><span class="tiny-dot"></span> LOCAL WORKSPACE <p>Planning mode only. No VPS connections or credentials.</p></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="eyebrow">INFRASTRUCTURE / RESILIENCE</span></div><div class="topright"><span class="privacy">⬡ Local demo</span><span class="date">Reviewed 07 Dec 2026</span></div></header>
+    <section id="overview" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow accent"><span class="tiny-dot"></span> ZERO-BUDGET INFRASTRUCTURE</div>
+        <h1>Free VPS<br><span>Switchboard.</span></h1>
+        <p>Choose where to run your bot or app, pick a backup, and practice what a switch would look like. No server setup needed for this demo.</p>
+        <div class="hero-actions"><a href="#workload" class="btn primary">Get started</a><a href="#switch-demo" class="btn secondary">Try the switch demo</a><button id="startTour" class="btn subtle">Show me around</button></div>
+      </div>
+      <div class="hero-visual" aria-label="Conceptual diagram of a workload switching between independent providers">
+        <div class="visual-label"><span>FAILOVER CONCEPT</span><span class="signal"><i></i> MANUAL / PLANNED</span></div>
+        <svg viewBox="0 0 480 245" role="img" aria-label="Workload can move from primary to standby to recovery backup; independent health checks required">
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#27423d" stroke-width=".65"/></pattern><linearGradient id="glow" x2="1" y2="0"><stop stop-color="#123e33"/><stop offset="1" stop-color="#142b2b"/></linearGradient></defs>
+          <rect x="0" y="0" width="480" height="245" fill="url(#grid)" rx="12"/>
+          <path d="M240 68V97M83 151v28h314v-28M240 97H83V113M240 97V113M240 97H397V113" stroke="#528b76" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+          <rect x="167" y="13" width="146" height="55" rx="9" fill="url(#glow)" stroke="#6ee7b7"/>
+          <text x="240" y="35" text-anchor="middle" fill="#a6f6d6" font-size="11" font-family="monospace">YOUR WORKLOAD</text><text x="240" y="53" text-anchor="middle" fill="#ebfff5" font-size="12" font-weight="700">App + state</text>
+          <g fill="#162b2a" stroke="#45665d"><rect x="15" y="113" width="136" height="50" rx="8" stroke="#73e4b5"/><rect x="172" y="113" width="136" height="50" rx="8"/><rect x="329" y="113" width="136" height="50" rx="8"/></g>
+          <g font-family="monospace" font-size="11" text-anchor="middle"><text x="83" y="132" fill="#8ff0c4">PRIMARY</text><text x="240" y="132" fill="#c3dbd2">STANDBY</text><text x="397" y="132" fill="#c3dbd2">RECOVERY</text><text x="83" y="150" fill="#f0fbf5">Provider A</text><text x="240" y="150" fill="#f0fbf5">Provider B</text><text x="397" y="150" fill="#f0fbf5">Provider C</text></g>
+          <path d="M240 179V197" stroke="#528b76" stroke-dasharray="5 5" stroke-width="1.5"/>
+          <rect x="161" y="197" width="158" height="34" rx="7" fill="#192724" stroke="#526b61"/><text x="240" y="218" text-anchor="middle" font-family="monospace" font-size="11" fill="#cde7dc">PORTABLE BACKUPS</text>
+        </svg>
+        <div class="visual-foot"><span class="tiny-dot amber"></span> Conceptual only — no active servers</div>
+      </div>
+    </section>
+    <section class="quick-start" aria-labelledby="quickStartTitle">
+      <div class="quick-start-heading"><div><span class="eyebrow">A SIMPLE PLACE TO START</span><h2 id="quickStartTitle">Three steps to a backup plan</h2></div><button id="startTourCard" class="text-button">Take the 45-second tour</button></div>
+      <div class="quick-start-grid">
+        <a class="quick-card" href="#workload"><span class="quick-step">1</span><span><strong>What are you running?</strong><small>Pick a bot, website, or assistant.</small></span><span class="quick-go">Start here</span></a>
+        <a class="quick-card" href="#catalog"><span class="quick-step">2</span><span><strong>Choose a main host and backup</strong><small>Compare price, limits, and sign-up needs.</small></span><span class="quick-go">Compare</span></a>
+        <a class="quick-card" href="#switch-demo"><span class="quick-step">3</span><span><strong>Practice a switch</strong><small>Try the walkthrough without a real server.</small></span><span class="quick-go">Try it</span></a>
+      </div>
+    </section>
+    <section class="metric-grid" aria-label="Catalog summary">
+      <div class="metric"><span>FREE OFFERS CHECKED</span><strong>14</strong><small>From 11 provider names</small></div>
+      <div class="metric"><span>ONGOING HOST OPTIONS</span><strong>03</strong><small>Still subject to limits and availability</small></div>
+      <div class="metric"><span>NO PAYMENT CARD LISTED</span><strong>04</strong><small>Some have extra eligibility rules</small></div>
+      <div class="metric"><span>FREE 24×7 UPTIME GUARANTEES</span><strong class="amber-text">00</strong><small>Free hosts can stop or be reclaimed</small></div>
+    </section>
+    <div class="callout"><div class="call-icon">!</div><div><strong>Free ≠ guaranteed uptime.</strong> A free VM may be reclaimed, exhausted, suspended or become paid. The tool is a planning aid, not a service availability check. Only use offers you legitimately qualify for.</div></div>
+    <section id="workload" class="panel workload">
+      <div class="section-heading"><div><span class="eyebrow">STEP 1 · YOUR USE CASE</span><h2>What do you want to run?</h2><p>Pick the closest match. You can skip the technical settings for now.</p></div><button id="resetProfile" class="btn subtle">Reset choices</button></div>
+      <div class="profile-grid quick-profile">
+        <label>Choose a starting point<select id="preset"><option value="bot">A small bot or automation</option><option value="hermes">Hermes Agent / AI assistant</option><option value="website">A small website or API</option><option value="worker">A background task</option><option value="custom">I know my requirements</option></select></label>
+        <label>How will you use it?<select id="purpose"><option value="personal">Personal project or learning</option><option value="commercial">Business or production</option></select></label>
+      </div>
+      <details class="advanced-options"><summary>Set exact host requirements (optional)</summary><p>If you know your app's needs, enter them here. Otherwise the starting values are enough to explore.</p><div class="profile-grid">
+        <label>Memory needed (GB)<input type="number" id="ram" min="0.25" max="128" step="0.25"></label>
+        <label>CPU capacity (approx.)<input type="number" id="cpu" min="0.125" max="64" step="0.125"></label>
+        <label>Storage needed (GB)<input type="number" id="disk" min="1" max="1024" step="1"></label>
+        <label>App architecture<select id="arch"><option value="any">Any / multi-architecture</option><option value="x86">x86-64 required</option><option value="arm">ARM64 required</option></select></label>
+        <label>Can you use a payment card?<select id="card"><option value="nocard">No</option><option value="any">Yes</option></select></label>
+        <label>Do you need full server control?<select id="access"><option value="managed">No, managed runtime is okay</option><option value="root">Yes, full VPS / root access</option></select></label>
+        <label>Need a dedicated public IPv4 address?<select id="ipv4"><option value="flex">No, IPv6 or forwarded ports are okay</option><option value="public">Yes</option></select></label>
+      </div></details>
+      <div class="profile-note" id="profileNote">These are planning estimates, not benchmarked requirements. Set real measured RAM, CPU and disk needs before deployment.</div>
+    </section>
+    <section id="catalog">
+      <div class="section-heading catalog-heading"><div><span class="eyebrow">STEP 2 · FIND A MAIN HOST AND BACKUP</span><h2>Compare free options</h2><p>Check how long each offer lasts, what sign-up needs, and whether a standby could fit.</p></div><div class="catalog-actions"><button id="suggestBtn" class="btn secondary">Help me choose</button><a href="#planner" id="plannerJump" class="btn primary">My plan (0)</a></div></div>
+      <div class="filters">
+        <div class="filter-tabs" role="group" aria-label="Offer category"><button data-type="all" class="filter active">All <span>14</span></button><button data-type="always" class="filter">Always-free VPS <span>3</span></button><button data-type="limited" class="filter">Limited allowance <span>2</span></button><button data-type="trial" class="filter">Trials <span>4</span></button><button data-type="managed" class="filter">Managed <span>1</span></button><button data-type="community" class="filter">Community <span>4</span></button></div>
+        <div class="filter-line"><label class="search"><span>⌕</span><input id="search" placeholder="Search provider, offer, or feature…" aria-label="Search providers"></label><label class="check"><input type="checkbox" id="noCard"> No-card stated</label><label class="check"><input type="checkbox" id="selectedOnly"> Selected only</label><label class="sort">Sort <select id="sort"><option value="default">Offer category</option><option value="fit">Workload fit</option><option value="ram">RAM (known)</option><option value="duration">Free duration</option><option value="name">Name</option></select></label></div>
+      </div>
+      <div class="catalog-status"><span id="resultCount">14 offers</span><span><i class="status-key ok"></i> Fits on paper <i class="status-key warn"></i> Verify <i class="status-key bad"></i> Blocked</span></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Provider / offer</th><th scope="col">Free duration</th><th scope="col">Compute &amp; storage</th><th scope="col">Signup</th><th scope="col">24×7 constraints / fit</th><th scope="col">Add</th></tr></thead><tbody id="providerRows"></tbody></table></div>
+      <p class="catalog-foot">Click any “Details &amp; sources” link to inspect eligibility, network limits, uptime caveats and official documentation. “Fits” is an estimate only; no account or live capacity was verified. CPU values are not directly benchmark-comparable.</p>
+    </section>
+    <section id="planner" class="panel planner">
+      <div class="section-heading"><div><span class="eyebrow accent">STEP 3 · PLAN YOUR BACKUP</span><h2>Choose a main host and backups</h2><p>Your first choice is the main host. Add a different provider as a backup.</p></div><button id="clear" class="btn subtle">Clear choices</button></div>
+      <div class="plan-grid">
+        <div class="chain-panel"><div class="minihead"><h3>My choices</h3><span id="chainCount" class="pill neutral">0 selected</span></div><div id="chain"></div><a class="btn secondary wide" href="#catalog">Choose another host</a></div>
+        <div class="control-panel"><details class="advanced-options recovery-options"><summary>Recovery timing (optional)</summary><p>These are planning assumptions. They do not monitor or switch a real server.</p><div class="settings-grid">
+          <label>Health check interval<select id="interval"><option value="60">60 seconds</option><option value="30">30 seconds</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label>
+          <label>Consecutive failures<select id="failures"><option>3</option><option>2</option><option>5</option></select></label>
+          <label>Backup cadence<select id="backup"><option value="24 hours">Every 24 hours</option><option value="6 hours">Every 6 hours</option><option value="1 hour">Every hour</option></select></label>
+          <label>Switch approval<select id="approval"><option value="Manual approval">Manual approval</option><option value="Human-reviewed automated design">Human-reviewed automated design (future)</option></select></label>
+        </div></details>
+        <div class="readiness"><div><span class="eyebrow">PLAN PROGRESS</span><strong id="readinessNumber">0 / 0</strong><small>Choices you confirmed</small></div><div class="readiness-meter"><div id="readinessFill"></div></div><p id="readinessText">Choose one main host and one backup to get started.</p></div>
+        <button id="generate" class="btn primary wide" disabled>Create my backup plan</button>
+        <p class="muted small">No provisioning or provider APIs. Only the browser demo simulates recovery; no real switching occurs.</p></div>
+      </div>
+      <div id="planOutput" class="plan-output" hidden><div class="section-heading"><div><span class="eyebrow">GENERATED RUNBOOK</span><h3>Proposed fallback plan</h3><p id="planStatus"></p></div><div class="output-actions"><button id="copy" class="btn secondary">Copy</button><button id="download" class="btn secondary">Download .txt</button></div></div><div id="planVisual"></div><div id="planText" class="runbook"></div></div>
+    </section>
+    <section id="switch-demo" class="panel switch-demo">
+      <div class="section-heading"><div><span class="eyebrow accent">INTERACTIVE WALKTHROUGH</span><h2>Simulate a VPS switch</h2><p>Walk through a primary outage, fencing, restore, and verification using local demo state.</p></div><span class="demo-label">SIMULATION ONLY</span></div>
+      <div class="demo-warning"><strong>This does not switch a real VPS.</strong> It does not log in, contact providers, move your data, or change DNS or traffic. Provider names below are examples from the catalog.</div>
+      <div class="demo-hosts">
+        <label>Simulated primary<select id="demoPrimary" aria-label="Simulated primary provider"></select></label>
+        <div class="demo-swap" aria-hidden="true">→</div>
+        <label>Simulated standby<select id="demoStandby" aria-label="Simulated standby provider"></select></label>
+      </div>
+      <p id="demoPairNote" class="demo-note" role="status">Choose two different provider groups to model an independent fallback.</p>
+      <div class="demo-actions"><button id="demoFail" class="btn secondary">Simulate primary outage</button><label class="demo-fence check"><input id="demoFence" type="checkbox" disabled> I confirm the old writer is fenced (simulation attestation)</label><button id="demoRecover" class="btn primary" disabled>Simulate recovery to standby</button><button id="demoReset" class="btn subtle">Reset demo</button></div>
+      <div class="demo-state" aria-live="polite"><span class="eyebrow">SIMULATED ACTIVE HOST</span><strong id="demoActive">Primary · ready</strong><small id="demoStateDetail">No workload has been moved. Start the outage walkthrough when ready.</small></div>
+      <ol id="demoTimeline" class="demo-timeline"><li class="pending">Waiting for you to start the simulated outage.</li></ol>
+      <p class="demo-foot">Even after simulated recovery, traffic routing remains manual. For real failover, the old writer must be safely fenced and a tested backup must be restored.</p>
+    </section>
+    <section id="rules" class="rules">
+      <div class="section-heading"><div><span class="eyebrow">OPERATING PRINCIPLES</span><h2>Plan for real outages</h2><p>Don't build continuity on repeated sign-ups or fabricated usage.</p></div></div>
+      <div class="rules-grid"><article><span class="rule-icon">01</span><h3>Portable workload</h3><p>Keep source and dependency locks external. Use multi-architecture builds when required and test storage and runtime assumptions.</p></article><article><span class="rule-icon">02</span><h3>External state</h3><p>Encrypt independent backups. Preserve queue offsets, database dumps and configuration; keep secrets out of this switchboard.</p></article><article><span class="rule-icon">03</span><h3>Graceful switching</h3><p>Confirm failure, fence the old writer, restore state, verify health, then change traffic. Never promise zero downtime.</p></article><article><span class="rule-icon">04</span><h3>Terms-first</h3><p>One eligible signup per offer. Respect expiry, idle-reclamation and usage limits. If no compliant free host remains, pause or approve a paid plan separately.</p></article></div>
+      <div class="methodology"><h3>How evidence is classified</h3><p><span class="pill permanent">Always-free VPS</span> provider-published recurring VM entitlement; <span class="pill limited">Time-limited allowance</span> fixed-duration free VM quota; <span class="pill trial">Trial / credits</span> expiring promotional access; <span class="pill managed">Managed host</span> app/container platform, not root VPS; <span class="pill community">Community</span> donated / volunteer capacity with additional rules. Public documentation reviewed 7 December 2026. Regional signup and live allocation have not been tested; unknown limits stay unknown. No uptime SLA is assumed.</p></div>
+    </section>
+    <footer><span>SWITCHBOARD · planning &amp; simulation tool</span><span>Provider evidence snapshot 2026-12-07 · preferences stay in this browser</span><a href="https://github.com/nilbuild/driver.js" target="_blank" rel="noopener noreferrer">Tour by Driver.js</a><a href="driver-LICENSE.txt" target="_blank" rel="noopener">MIT license</a></footer>
+  </main>
+</div>
+<dialog id="details"><div id="detailBody"></div><form method="dialog"><button class="btn secondary wide">Close details</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

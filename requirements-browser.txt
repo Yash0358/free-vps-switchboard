@@ -1,0 +1,2 @@
+# Optional CI/browser-test dependency; not needed to run the app.
+playwright==1.66.1

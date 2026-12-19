@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+local-lab/lab-data/
+local-lab/active.json
+cli-demo/.switchboard-demo/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+test-artifacts/
