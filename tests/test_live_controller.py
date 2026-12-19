@@ -21,6 +21,7 @@ class LiveControllerTests(unittest.TestCase):
                 sock.bind(('127.0.0.1', 0))
                 reservations[node] = sock
             ports = {node: sock.getsockname()[1] for node, sock in reservations.items()}
+            check_free = dashboard.check_free
             self.assertTrue(set(ports.values()).isdisjoint({4321, 8000, 18081, 18082}))
             def check_test_port(port):
                 self.assertIn(port, ports.values())
@@ -28,8 +29,7 @@ class LiveControllerTests(unittest.TestCase):
                     if selected == port and reservations[node] is not None:
                         reservations[node].close()
                         reservations[node] = None
-                with socket.socket() as check:
-                    check.bind(('127.0.0.1', port))
+                check_free(port)
             with tempfile.TemporaryDirectory() as folder, patch.object(dashboard, 'PORTS', ports), \
                  patch.object(dashboard, 'COUNTER_DB', Path(folder) / 'counter.sqlite3'), \
                  patch.object(dashboard, 'check_free', side_effect=check_test_port):
@@ -41,7 +41,7 @@ class LiveControllerTests(unittest.TestCase):
                         if all(n['healthy'] for n in state['nodes']) and not any(s['in_progress'] for s in state['recovery'].values()):
                             return
                         time.sleep(.1)
-                    self.fail('Owned test backends did not recover')
+                    self.fail(f'Owned test backends did not recover: {state}; events={list(lab.events)}')
                 try:
                     lab.start('a')
                     lab.start('b')

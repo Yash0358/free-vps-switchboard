@@ -22,6 +22,7 @@ class DashboardFixture:
         try:
             folder = self.stack.enter_context(tempfile.TemporaryDirectory())
             ports = {}
+            check_free = dashboard.check_free
             for node in ('a', 'b'):
                 sock = socket.socket()
                 sock.bind(('127.0.0.1', 0))
@@ -36,8 +37,7 @@ class DashboardFixture:
                     if selected == port and self.reservations[node] is not None:
                         self.reservations[node].close()
                         self.reservations[node] = None
-                with socket.socket() as probe:
-                    probe.bind(('127.0.0.1', port))
+                check_free(port)
             self.stack.enter_context(patch.object(dashboard, 'PORTS', ports))
             self.stack.enter_context(patch.object(dashboard, 'COUNTER_DB', Path(folder) / 'counter.sqlite3'))
             self.stack.enter_context(patch.object(dashboard, 'check_free', side_effect=check_port))

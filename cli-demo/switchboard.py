@@ -416,7 +416,7 @@ def verify_recovery() -> int:
     check(
         "Independent backup file exists",
         backup_ok,
-        str(backup_path.relative_to(ROOT)) if backup_ok else "missing",
+        str(backup_path.relative_to(ROOT.resolve())) if backup_ok else "missing",
     )
     try:
         backup_hash = digest(backup_path) if backup_ok else None
@@ -428,7 +428,7 @@ def verify_recovery() -> int:
     check(
         "Standby workload state file readable (health check)",
         target_ok,
-        str(target_path.relative_to(ROOT)) if target_ok else "missing",
+        str(target_path.relative_to(ROOT.resolve())) if target_ok else "missing",
     )
     try:
         target_hash = digest(target_path) if target_ok else None

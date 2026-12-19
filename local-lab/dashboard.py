@@ -308,10 +308,14 @@ class Lab:
 
 
 def check_free(port):
-    assert port in (8000, 18081, 18082)
+    assert port in (8000, *PORTS.values())
     with socket.socket() as sock:
         if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        else:
+            # Match HTTPServer's bind policy: TIME_WAIT connections must not
+            # prevent restarting an owned backend on Unix.
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind(('127.0.0.1', port))
 
 
