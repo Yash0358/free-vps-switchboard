@@ -1,6 +1,5 @@
 """An isolated dashboard fixture; all listeners use OS-assigned loopback ports."""
 from contextlib import ExitStack
-from http.server import ThreadingHTTPServer
 from pathlib import Path
 import socket
 import sys
@@ -45,7 +44,7 @@ class DashboardFixture:
             self.lab.start('a')
             self.lab.start('b')
             self.lab.start_monitor()
-            self.server = ThreadingHTTPServer(('127.0.0.1', 0), dashboard.make_handler(self.lab))
+            self.server = dashboard.LocalHTTPServer(('127.0.0.1', 0), dashboard.make_handler(self.lab))
             port = self.server.server_address[1]
             if port in FORBIDDEN:
                 raise RuntimeError('OS assigned a reserved dashboard port')

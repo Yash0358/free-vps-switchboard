@@ -11,6 +11,12 @@ import dashboard
 
 
 class ControllerTests(unittest.TestCase):
+    def test_local_listener_does_not_require_reverse_dns(self):
+        with patch.object(dashboard.socket, 'getfqdn', side_effect=AssertionError('Unexpected DNS lookup')):
+            with dashboard.LocalHTTPServer(('127.0.0.1', 0), dashboard.BaseHTTPRequestHandler) as server:
+                self.assertEqual(server.server_name, '127.0.0.1')
+                self.assertEqual(server.server_port, server.server_address[1])
+
     def setUp(self):
         self.lab = dashboard.Lab()
 

@@ -4,7 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hmac
 import http.client
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
+from local_http import LocalHTTPServer
 import json
 import os
 from pathlib import Path
@@ -418,7 +419,7 @@ def main():
     try:
         for port in (8000, 18081, 18082):
             check_free(port)
-        server = ThreadingHTTPServer(('127.0.0.1', 8000), make_handler(lab))
+        server = LocalHTTPServer(('127.0.0.1', 8000), make_handler(lab))
         lab.start('a')
         lab.start('b')
         lab.start_monitor()

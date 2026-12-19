@@ -2,7 +2,8 @@
 import argparse
 from datetime import datetime, timezone
 import http.client
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
+from local_http import LocalHTTPServer
 import json
 import os
 from pathlib import Path
@@ -151,7 +152,7 @@ def serve(args):
         probe(args.a_port, 'a')
         write_active(args.state, 'a')
     print(f'{args.command} listening at http://127.0.0.1:{args.port}', flush=True)
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+    server = LocalHTTPServer(('127.0.0.1', args.port), Handler)
     try:
         server.serve_forever()
     finally:
