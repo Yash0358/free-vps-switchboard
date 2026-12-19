@@ -116,9 +116,9 @@ python -m playwright install chromium
 python -m unittest discover -s tests/browser -p "test_*.py" -v
 ```
 
-GitHub Actions is configured for Linux, macOS and Windows with Python 3.10, 3.11 and 3.13. Chromium browser jobs run on Linux and macOS with Python 3.10. The workflow uses read-only repository permissions and performs checks only; it does not deploy or publish the app. These jobs cannot run on GitHub until the repository is uploaded, and adding the workflow is not evidence that every matrix job has passed.
+GitHub Actions checks Linux, macOS and Windows with Python 3.10, 3.11 and 3.13. Chromium browser jobs run on Linux and macOS with Python 3.10. The workflow uses read-only repository permissions and performs checks only; it does not deploy or publish the app. See [the Actions runs](https://github.com/Yash0358/free-vps-switchboard/actions/workflows/ci.yml) for each commit's results.
 
-The standard suite and both Playwright browser tests have passed locally on Windows/Python 3.11. Linux/macOS and the other Python versions remain pending CI validation.
+The 24 standard tests and both Playwright browser tests have passed locally on Windows/Python 3.11. CI results are separate from real VPS validation, which remains outstanding.
 
 ## Limitations and roadmap
 
